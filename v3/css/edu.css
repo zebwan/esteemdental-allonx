@@ -616,3 +616,11 @@ footer h2{ max-width:none; }
   .fs-lab{ font-size:13px; }
   .fs-img{ margin-top:10px; border-radius:10px; }
 }
+
+/* floating WhatsApp: the icon alone, in a round button */
+.wa-float{ width:62px; height:62px; padding:0; gap:0; justify-content:center; border-radius:50%; background:#25d366; }
+.wa-float:hover{ background:#1fb857; }
+.wa-float .wa-ic{ width:auto; height:auto; flex:none; background:none; }
+.wa-float .wa-ic svg{ width:34px; height:34px; }
+@media (max-width:809.98px){ .wa-float{ width:56px; height:56px; padding:0; } .wa-float .wa-ic svg{ width:30px; height:30px; } }
+@media (max-width:479.98px){ .wa-float{ width:54px; height:54px; padding:0; right:14px; bottom:14px; } }
