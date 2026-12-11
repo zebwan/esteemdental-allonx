@@ -34,7 +34,7 @@
     [].forEach.call(el.querySelectorAll(".te-line"), function (line, i) {
       onView(line, amount, function () {
         line.querySelector(".te-b1").animate([
-          { transform: "translateX(-100%)" }, { transform: "translateX(100%)" }
+          { transform: "translateX(-100%)" }, { transform: "translateX(102%)" }
         ], { duration: dur, delay: i * stagger * 1000, easing: EASE, fill: "forwards" });
       });
     });

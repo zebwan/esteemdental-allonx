@@ -7,6 +7,42 @@
     b.addEventListener('click', function () { window.print(); });
   });
 
+  /* treatment journey: the line fills in as the page passes each stage */
+  var tl = document.querySelector('[data-tl]');
+  if (tl) {
+    var steps = [].slice.call(tl.querySelectorAll('.tl-step'));
+    var nodes = steps.map(function (st) { return st.querySelector('.tl-node'); });
+    var line = tl.querySelector('.tl-line');
+    /* the line runs from the first number to the last, not past them */
+    var fit = function () {
+      var r = tl.getBoundingClientRect(), a = nodes[0].getBoundingClientRect(), z = nodes[nodes.length - 1].getBoundingClientRect();
+      tl.style.setProperty('--t0', (a.top + a.height / 2 - r.top) + 'px');
+      tl.style.setProperty('--t1', (r.bottom - z.top - z.height / 2) + 'px');
+    };
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(tl); else window.addEventListener('resize', fit);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tl.style.setProperty('--p', 1);
+      steps.forEach(function (st) { st.classList.add('is-on'); });
+    } else {
+      var tlTick = false;
+      var paintTl = function () {
+        var r = line.getBoundingClientRect(), at = window.innerHeight * 0.62;
+        tl.style.setProperty('--p', Math.max(0, Math.min(1, (at - r.top) / Math.max(1, r.height))).toFixed(4));
+        nodes.forEach(function (n, k) {
+          var b = n.getBoundingClientRect();
+          steps[k].classList.toggle('is-on', b.top + b.height / 2 < at);
+        });
+        tlTick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tlTick) { requestAnimationFrame(paintTl); tlTick = true; }
+      }, { passive: true });
+      window.addEventListener('resize', paintTl, { passive: true });
+      paintTl();
+    }
+  }
+
   /* aftercare contents: mark the section being read, and keep that chip in
      view in the phone's sideways list */
   var toc = document.querySelector('.po-toc nav');
