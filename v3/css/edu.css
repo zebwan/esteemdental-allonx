@@ -515,7 +515,7 @@ footer .head-actions .btn-onBrand{ box-shadow:0 8px 22px rgba(0,0,0,.28); }
 /* the option illustrations carry empty cream above the teeth: square, set on that cream */
 .opt-art{ aspect-ratio:1/1; background:#f8f1eb; }
 .opt-art img{ object-position:center 59%; }
-.ctable thead .hi{ color:var(--brown-deep); }
+.ctable thead .hi{ color:var(--brown); }
 footer h2{ max-width:none; }
 /* the sideways chip list must not widen the column it sits in */
 .po-layout{ grid-template-columns:250px minmax(0,1fr); }
@@ -669,7 +669,7 @@ footer h2{ max-width:none; }
 .part-lead .part-copy h3{ font-size:32px; line-height:1.2; }
 .part-lead .part-copy p{ font-size:17px; line-height:29px; max-width:38ch; }
 /* the labels on the picture: a dot on the part, a short line, its name */
-.pin{ position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); display:flex; align-items:center; transform:translate(-5px,-50%); }
+.pin{ padding:0; position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); display:flex; align-items:center; transform:translate(-5px,-50%); }
 .pin::before{ content:''; flex:none; width:11px; height:11px; border-radius:50%; background:var(--brown); box-shadow:0 0 0 3px rgba(255,255,255,.85); position:relative; z-index:1; }
 .pin::after{ content:''; order:1; flex:none; width:calc(var(--len) * 1cqw); height:1.5px; background:var(--brown); }
 .pin b{
@@ -813,3 +813,39 @@ footer h2{ max-width:none; }
 /* the black half of the card must not fringe the rounded corners of its photo */
 .vs-card.dark{ background:linear-gradient(var(--cream-3) 50%,var(--ink-deep) 50%); }
 @media (min-width:810px){ .ctable{ table-layout:fixed; } .ctable thead th:first-child{ width:19%; } }
+
+
+/* ---------- 12 Dec 2026: pictures for the sections that had none ---------- */
+.cmp-pics{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:44px; }
+.cmp-pics + .ctable-wrap{ margin-top:20px; }
+.cmp-pic{ margin:0; display:flex; flex-direction:column; background:var(--surface); border-radius:22px; overflow:hidden; box-shadow:var(--lift); }
+.cmp-pic .part-media{ aspect-ratio:3/2; }
+.cmp-pic figcaption{ flex:1; align-content:flex-start; padding:20px 26px 22px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 18px; }
+.cmp-pic figcaption b{ font-family:'Prata',Georgia,serif; font-weight:400; font-size:21px; color:var(--ink); }
+.cmp-pic figcaption span{ font-size:15.5px; color:var(--ink-body); }
+.cmp-pic.hi figcaption{ background:#e7dccf; }
+.cmp-pic.hi figcaption b{ color:var(--brown); }
+.ben-media,.reason-media,.po-media{ overflow:hidden; background:var(--cream-3); }
+.ben-media img,.reason-media img,.po-media img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
+.ben-card:hover .ben-media img{ transform:scale(1.04); }
+/* labels that run up or down instead of to the right, so none of them leaves the picture */
+.pin.pin-above{ flex-direction:column-reverse; transform:translate(-50%,calc(-100% + 5px)); }
+.pin.pin-below{ flex-direction:column; transform:translate(-50%,-5px); }
+.pin.pin-above::after,.pin.pin-below::after{ width:1.5px; height:calc(var(--len) * 1cqw); }
+.ben-card{ overflow:hidden; }
+.ben-card p{ font-size:15.5px; line-height:25px; }
+.ben-media{ aspect-ratio:16/9; margin:-26px -24px 14px; }
+.reason{ overflow:hidden; }
+.reason-media{ aspect-ratio:3/2; margin:-28px -28px 14px; }
+.po-media{ aspect-ratio:16/7; border-radius:16px; margin:22px 0 24px; }
+img.rev-av{ object-fit:cover; background:none; }
+.rev-av.g{ background:var(--av); color:#fff; font-family:'Inter',system-ui,sans-serif; font-weight:400; font-size:21px; }
+@media (max-width:809.98px){
+  .cmp-pics{ grid-template-columns:minmax(0,1fr); gap:14px; margin-top:30px; }
+  .cmp-pic{ border-radius:18px; }
+  .cmp-pic figcaption{ padding:16px 20px 18px; }
+  .cmp-pic figcaption b{ font-size:19px; }
+  .reason-media{ margin:-22px -20px 12px; }
+  .po-media{ aspect-ratio:16/9; border-radius:14px; margin-bottom:18px; }
+}
+@media print{ .po-media{ display:none; } }
