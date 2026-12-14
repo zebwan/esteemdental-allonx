@@ -880,3 +880,17 @@ img.rev-av{ object-fit:cover; background:none; }
   .rev-rows .rev-card blockquote{ font-size:15.5px; line-height:25.5px; }
 }
 @media print{ .rev-rows::before,.rev-rows::after{ display:none; } }
+
+
+/* ---------- 14 Dec 2026: clinic's final comments ---------- */
+/* header phone: no rule, regular weight, a size down, in the logo's brown */
+.nav-link-cta,.nav-link-cta:hover{ border-bottom:0; padding-bottom:0; font-weight:400; font-size:17px; color:var(--brown); }
+.nav-link-cta{ transition:color .4s var(--ease), opacity .4s var(--ease); }
+.nav-link-cta:hover{ opacity:.72; }
+@media (max-width:1199.98px){ .nav-link-cta,.nav-link-cta:hover{ font-size:16px; padding-bottom:0; } }
+@media (max-width:349.98px){ .nav-link-cta,.nav-link-cta:hover{ font-size:14.5px; } }
+.nav-wrap.open .nav-link-cta{ color:#fff; }
+/* Vs Denture hero: the dentures card was black; now a warm sand that sits with the page */
+.vs-card.dark{ background:#e9dfd3; }
+.vs-card.dark h3{ color:var(--ink); }
+.vs-card.dark p{ color:var(--ink-body); }
