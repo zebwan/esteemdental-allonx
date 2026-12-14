@@ -64,7 +64,7 @@ body{
   overflow-x:clip;
   background:var(--cream);
   color:var(--ink-body);
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-family:'Public Sans',system-ui,-apple-system,sans-serif;
   font-size:16px; line-height:24px; font-weight:400;
   -webkit-font-smoothing:antialiased;
 }
@@ -100,7 +100,7 @@ p{ margin:0; }
 h1 .hl,h2 .hl,h3 .hl,h4 .hl{ font-style:normal; }
 strong,b{ font-weight:600; color:var(--brown); }
 em,i,.em{
-  font-family:'Inter',system-ui,sans-serif; font-style:italic;
+  font-family:'Public Sans',system-ui,sans-serif; font-style:italic;
   font-weight:400; letter-spacing:0;
 }
 /* inside a heading the italic stays in Prata - one family per title */
@@ -112,7 +112,7 @@ h1 em,h2 em,h3 em,h4 em{
 .lede strong{ font-weight:600; }
 
 .nb{ white-space:nowrap; }
-.mono{ font-family:'Inter',system-ui,sans-serif; letter-spacing:0; font-weight:600;
+.mono{ font-family:'Public Sans',system-ui,sans-serif; letter-spacing:0; font-weight:600;
   font-variant-numeric:tabular-nums; }
 
 /* eyebrow pill — template: radius 1000px, 12-13px */
@@ -201,7 +201,7 @@ section.tint{ background:var(--cream-2); }
   border-bottom:1px solid currentColor;
 }
 .mark .s{
-  display:block; font-family:'Inter',sans-serif; font-size:9.63px; line-height:1.4;
+  display:block; font-family:'Public Sans',sans-serif; font-size:9.63px; line-height:1.4;
   letter-spacing:.32em; text-indent:.32em; padding-top:6px; font-weight:400;
   text-transform:uppercase;
 }
@@ -305,7 +305,7 @@ section.tint{ background:var(--cream-2); }
    first half carries the weight. Still inside the <h1>. */
 .h1-sub{
   display:block; margin-top:20px; max-width:30ch;
-  font-family:'Inter',system-ui,sans-serif; font-size:21px; line-height:31px;
+  font-family:'Public Sans',system-ui,sans-serif; font-size:21px; line-height:31px;
   font-weight:400; letter-spacing:-.005em; color:var(--ink-body);
 }
 .h1-sub strong{ font-weight:600; color:var(--brown); }
@@ -625,7 +625,7 @@ section.tint{ background:var(--cream-2); }
 .sld-copy{ padding:44px 48px; display:flex; flex-direction:column; align-items:flex-start;
   justify-content:center; }
 .sld-n{
-  font-family:'Inter',system-ui,sans-serif; font-size:13px; font-weight:600;
+  font-family:'Public Sans',system-ui,sans-serif; font-size:13px; font-weight:600;
   letter-spacing:0; color:var(--brown); margin-bottom:18px;
   font-variant-numeric:tabular-nums;
 }
